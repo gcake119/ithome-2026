@@ -55,3 +55,11 @@
 - [x] 通過 Astro build 與 `git diff --check`。
 
 final result: passed
+
+## 手機章節導覽回歸
+
+第 12～30 篇的章節名稱在 390px 下曾被限制為單行，將目錄推到畫面外。820px 以下允許章節名稱換行，並保留目錄按鈕寬度。
+
+每次調整閱讀介面後，先執行 `pnpm build`。在有 Chrome 和 Playwright 的環境執行 `node scripts/check-reader.cjs`。若 Playwright 裝在獨立的測試目錄，將 NODE_PATH 指向該目錄的 node_modules。測試只從本機 dist 載入網站，逐一列印各寬度的結果與失敗篇號。
+
+驗收時，所有已公開文章在 320、390、820、821、1280px 都應顯示標題且無整頁水平捲動。手機版另檢查第 12、21、30 篇展開及收合系列目錄，展開後也不能超出畫面。

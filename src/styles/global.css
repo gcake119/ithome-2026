@@ -268,9 +268,9 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .reading-progress { height: 4px; margin-top: 0; background: color-mix(in oklch, var(--sidebar-ink) 22%, transparent); }
   .reading-progress span { background: var(--accent); }
   .mobile-series-context { position: relative; display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--sidebar-line); color: var(--sidebar-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
-  .mobile-series-context > span { white-space: nowrap; }
+  .mobile-series-context > span { min-width: 0; overflow-wrap: anywhere; line-height: 1.5; padding-block: 8px; }
   .mobile-series-context > span strong { color: var(--accent); font-size: 0.9375rem; }
-  .mobile-series-directory { position: static; }
+  .mobile-series-directory { position: static; flex: none; }
   .mobile-series-directory summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font-size: 0.875rem; font-weight: 800; cursor: pointer; }
   .mobile-series-directory summary::marker { color: var(--accent); }
   .mobile-series-directory nav { position: absolute; top: 100%; left: -20px; right: -20px; z-index: 10; max-height: min(62vh, 520px); overflow-y: auto; padding: 18px 20px 22px; border-bottom: 1px solid var(--sidebar-line); background: var(--sidebar-bg); box-shadow: var(--shadow); }
