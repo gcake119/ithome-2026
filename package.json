@@ -9,11 +9,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test:ithome": "vitest run scripts/ithome/*.test.mjs src/**/*.test.ts .agents/skills/ithome-ironman-publisher/scripts/*.test.mjs",
+    "test:ithome": "vitest run scripts/ithome/*.test.mjs src/**/*.test.ts",
     "ithome:setup": "node scripts/ithome/setup.mjs",
     "ithome:prepare": "node scripts/ithome/prepare.mjs",
-    "verify:public": "node scripts/verify-public-distribution.mjs",
-    "ithome:publish-local": "node .agents/skills/ithome-ironman-publisher/scripts/run-browser-publisher.mjs"
+    "verify:public": "node scripts/verify-public-distribution.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -22,7 +21,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@types/node": "^26.6.2",
-    "playwright-core": "^1.62.1",
     "typescript": "^6.0.3",
     "vitest": "^4.1.11"
   }

@@ -7,13 +7,8 @@ Please use GitHub's private security advisory workflow for vulnerabilities that 
 ## Supported scope
 
 Security-sensitive components include:
-
-- the iThome payload producer;
-- Computer Use publishing instructions and authorization gates;
-- event and Day 1 bootstrap validators and atomic writers;
-- Hermes watcher input validation and notification deduplication;
-- local runtime-state permissions.
+- the article preview generator and website build.
 
 ## Credential boundary
 
-This repository must not contain iThome session state or Telegram credentials. Codex operates the iThome UI without receiving Telegram credentials. Hermes consumes minimum machine-readable results without receiving an iThome session or permission to operate iThome.
+Keep credentials and browser session data outside this repository.

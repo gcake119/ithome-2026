@@ -1,6 +1,6 @@
-# iThome 鐵人賽 30 天發布模板
+# iThome 鐵人賽 30 天文章網站
 
-這是一套可以 fork 成自己專案的 iThome 鐵人賽網站模板。第一次使用不需要先理解 Astro、SEO 或 publisher：準備公開資料後，可以交給 AI Agent 設定，也可以自己執行互動式精靈。
+這是一套可以 fork 成自己專案的 iThome 鐵人賽網站模板。第一次使用不需要先理解 Astro 或 SEO：準備公開資料後，可以交給 AI Agent 設定，也可以自己執行互動式精靈。
 
 完成基本設定後，你會得到：
 
@@ -9,7 +9,7 @@
 - RSS、Sitemap、搜尋摘要與社群分享資訊。
 - 經測試確認的 Day 1～30 日期表與 iThome payload。
 
-> 基本設定不會登入 iThome、不會發布文章、不會安裝排程，也不會取得密碼、cookie、token 或登入 session。GitHub Pages 公開、iThome 發布與自動排程是後續分開驗收的階段。
+> 鐵人賽已結束，為避免每天開啟 Chrome，已移除本機自動發文功能。文章預覽與 GitHub Pages 部署流程維持不變。
 
 ## 開始前準備
 
@@ -54,7 +54,7 @@ Fork 並 clone 後，把下面整段交給可以存取 repo 的 Agent：
 4. 執行 pnpm ithome:setup -- --check、pnpm test:ithome、pnpm check、pnpm build 與 git diff --check。
 5. 回報修改檔案、驗證結果、Pages 預期網址、仍需替換的文章／素材，以及尚未執行的外部操作。
 
-沒有我的另外授權，不可 commit、push、部署、修改 GitHub 設定、登入 iThome、建立草稿、發布文章、安裝本機排程或操作 Hermes。
+沒有我的另外授權，不可 commit、push、部署、修改 GitHub 設定、登入 iThome、建立草稿、發布文章或安裝本機排程。
 ```
 
 Agent 至少要回報 `ithome.config.json` 已通過 `--check`，以及測試、型別檢查和建置結果。只回覆「設定好了」不算完成。
@@ -77,7 +77,7 @@ pnpm build
 ## 換成自己的文章
 
 - 主系列放在 `src/content/ironman/day-01.md`～`day-30.md`。
-- 延伸閱讀是選配功能，預設關閉且不渲染。啟用後可選 `local`：文章寫在 `src/content/extensions/`；或 `external`：首頁與 Day 30 只放一張卡片，連到外部部落格的後續系列。兩種模式都不占 Day 編號，也不會進入 iThome publisher。
+- 延伸閱讀是選配功能，預設關閉且不渲染。啟用後可選 `local`：文章寫在 `src/content/extensions/`；或 `external`：首頁與 Day 30 只放一張卡片，連到外部部落格的後續系列。兩種模式都不占 Day 編號，也不會列入主系列預覽。
 - 尚未準備公開的文章保持 `draft: true`。
 - Day、檔名、日期及 `ithome.config.json` 的日期表必須一致。
 - iThome 同步連結由 payload 自動加入，不要寫回 Markdown。
@@ -107,7 +107,7 @@ section: "foundation"
 - 已列出尚未替換的文章與品牌素材。
 - repo 內沒有登入資料、秘密或 runtime state。
 
-這只代表 repo 基本設定與本機驗證完成，不代表 GitHub Pages 已公開、iThome 已登入、自動發布已啟用或 Hermes 已安裝。
+本機驗證完成後，仍需另行確認 GitHub Pages 的公開網址。
 
 ## 接下來做什麼？
 
@@ -115,11 +115,6 @@ section: "foundation"
 
 1. [完整設定與內容替換](docs/setup.md)：setup 參數、SEO、品牌、文章與本機驗證。
 2. [部署 GitHub Pages](docs/deployment.md)：啟用 Pages、確認 workflow 與實際公開網址。
-3. [設定 iThome publisher](docs/publisher.md)：選配的專用 Chrome、草稿、09:30 本機發布排程與安全規則。
-4. [設定 Hermes 提醒與監控](docs/hermes.md)：選配的 09:00 提醒、19:00／22:30 公開頁面檢查。
-5. [組合發布與監控自動化](docs/automation.md)：LaunchAgent、Hermes、Codex heartbeat、Computer Use 與背景 RSS 驗證的分工。
-
-只需要個人網站時，完成前兩項即可。
 
 ## 模板包含什麼？
 
@@ -129,28 +124,21 @@ section: "foundation"
 | 內容 | Day 1～30 與延伸文章格式 | 逐篇換成自己的文章與摘要 |
 | 網站 | Astro、RSS、Sitemap、SEO、響應式版型 | 視需要調整外觀並部署 |
 | 驗證 | 設定、文章、網址、payload 與建置測試 | 在本機與 GitHub Actions 執行 |
-| iThome 發布 | payload、稽核技能與本機 publisher | 另行登入、安裝排程並真實驗收 |
-| 異常通知 | event、bootstrap 與 Hermes 契約 | 另行安裝通知端與驗收 |
 
 Fork 會保留模板目前的正式設定與文章，不會自動清空。務必先完成個人化，再公開網站。
 
 ## 安全邊界
 
 - repo 只保存文章與公開設定。
-- cookie、Chrome profile、session、Telegram credential、事件目錄與私有狀態必須留在 repo 外。
+- 登入憑證和私有狀態必須留在 repo 外。
 - setup 不會詢問秘密；Agent 必須先 preview，取得確認後才能 write。
 - 測試與 `ithome:prepare` 不會登入或發布。
 - 未另外明確授權，不得 commit、push、部署、操作真實 iThome 或安裝排程。
-- 發布遇到登入失效、重複草稿、Cloudflare、CAPTCHA、429、頁面改版或結果不明時必須停止，不能猜測或重試 publish click。
 
 ## 名詞速查
 
 - **repo**：這個專案資料夾，也是文章與公開設定的正式來源。
 - **fork**：在自己的 GitHub 帳號複製一份 repo。
 - **payload**：由 Markdown 產生、準備交給 iThome 的發布資料；不等於已發布。
-- **publisher**：在本機核對並發布既有 iThome 草稿的程式。
-- **Chrome profile**：Chrome 保存登入狀態的本機資料夾，必須留在 repo 外。
-- **fail closed**：遇到不確定狀況就停止，避免重複或錯誤發布。
-- **dry-run**：只驗證流程，不進行正式寫入或發布。
 
 更完整的維護資料請看 [產品定位](PRODUCT.md)、[安全規則](SECURITY.md)、[貢獻指南](CONTRIBUTING.md) 與 [交接文件](docs/handoff/README.md)。
